@@ -191,8 +191,8 @@ a.care-item:hover h2 { color: var(--bronze); }
 /* Photographic slider inspired by approved home-page reference */
 .hero {background:#f5f0e8}
 .hero .slide {min-height:570px;position:relative;overflow:hidden}
-.reference-hero-image {position:absolute;inset:0 0 0 43%;background-image:url('/images/dental-hero-reference.webp');background-position:center;background-size:cover}
-.hero-image-1 {background-image:url('/images/aesthetic-room-reference.webp')}
+.reference-hero-image {position:absolute;inset:0 0 0 43%;background-image:url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1800&q=85');background-position:center;background-size:cover}
+.hero-image-1 {background-image:url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1800&q=85')}
 .hero-image-2 {background-image:url('/images/clinic-exterior-reference.webp')}
 .reference-hero-image:before {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f7f3ec 0%,#f7f3ec99 12%,transparent 55%)}
 .hero .slide>.wrap {position:relative;z-index:2}
@@ -211,3 +211,17 @@ a.care-item:hover h2 { color: var(--bronze); }
 .care-item h2 {font-size:18px!important}
 .care-item p {font-size:13px}
 @media(max-width:850px){.hero .slide{min-height:650px}.reference-hero-image{inset:280px 0 0;background-position:center}.reference-hero-image:before{background:linear-gradient(#f7f3ec,transparent 40%)}.hero-copy{width:100%;padding:40px 0 310px}.hero-copy .slide-title{font-size:clamp(44px,8vw,70px)}.hero-copy p{font-size:17px;max-width:430px}.hero-controls .arrow-pair{bottom:80px}.hero-actions{gap:12px;flex-wrap:wrap}}
+
+/* 2026 Dentara polish: compact layout, editorial spacing and photo motion */
+.hero .slide { min-height: 520px; }
+.hero .slide.current .reference-hero-image { animation: dentara-photo-drift 9s ease-out both; }
+.hero .slide.current .hero-copy { animation: dentara-copy-in .75s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes dentara-photo-drift { from { transform:scale(1.055); } to { transform:scale(1); } }
+@keyframes dentara-copy-in { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:translateY(0); } }
+.hero-copy { padding-top:78px; padding-bottom:75px; }
+.hero-copy .slide-title { font-size:clamp(46px,4.6vw,70px); }
+.hero-copy p { font-size:clamp(16px,1.18vw,19px); }
+.hero-controls .arrow-pair button { transition:transform .2s,background-color .2s; }
+.hero-controls .arrow-pair button:hover { transform:scale(1.08); }
+@media(max-width:767px) { .hero .slide { min-height:580px; } .hero-copy { padding-top:58px; padding-bottom:100px; } .hero-copy .slide-title { font-size:clamp(41px,9vw,58px); } }
+@media(prefers-reduced-motion:reduce) { .hero .slide.current .reference-hero-image,.hero .slide.current .hero-copy {animation:none;} }

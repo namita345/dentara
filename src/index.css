@@ -303,3 +303,11 @@ h1,h2,h3 {letter-spacing:-.035em}
 .treatment-card>.eyebrow,.treatment-card>h2,.treatment-card>p,.treatment-card>.card-actions {margin-left:20px!important;margin-right:20px!important}
 @media(max-width:850px){.ref-page-grid,.ref-two-grid,.ref-doctor-profile{grid-template-columns:1fr}.ref-page-copy{padding:20px 0}.ref-page-grid>img{height:240px}.ref-team-grid,.ref-photo-row{grid-template-columns:1fr 1fr}.branded-logo{width:200px!important}.ref-trust-row{flex-direction:column}}
 @media(max-width:520px){.ref-team-grid,.ref-photo-row{grid-template-columns:1fr}.ref-values{flex-direction:column}.ref-page-copy h1{font-size:50px}}
+
+/* Compact, polished proportions across laptop and desktop screens */
+@media(min-width:900px) {
+  .section { padding-top:clamp(50px,5vw,78px); padding-bottom:clamp(50px,5vw,78px); }
+  .section-heading h2 { font-size:clamp(30px,3vw,44px); }
+  .site-header .nav-inner { min-height:78px; }
+}
+.branded-logo img { object-fit:contain; }

@@ -5,6 +5,21 @@ import { treatments } from './treatments'
 import { Availability, BookLink, Eyebrow, Invitation, Meta, PageHero, TextLink } from './ui'
 import { NotFound } from './ClinicPages'
 
+const stockPhotos = {
+  dental: [
+    'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=82',
+    'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=82',
+    'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=82',
+    'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=82',
+  ],
+  aesthetic: [
+    'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=82',
+    'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=82',
+    'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=82',
+    'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=82',
+  ]
+} as const
+
 const categories = ['All treatments', 'General', 'Orthodontics', 'Restorative', 'Cosmetic', 'Surgical']
 
 export function TreatmentIndex({ area }: { area: Area }) {
@@ -30,7 +45,7 @@ export function TreatmentIndex({ area }: { area: Area }) {
         </div>}
         <div className="treatment-grid">
           {selected.map(item => <article className="treatment-card" key={item.slug}>
-            <div className="ref-treatment-thumb"><img src={`/images/${dental ? 'dental-treatment-' + (selected.indexOf(item)%8+1) : 'aesthetic-treatment-' + (selected.indexOf(item)%4+1)}.webp`} alt={`${item.name} visual reference`} loading="lazy" /></div>
+            <div className="ref-treatment-thumb"><img src={stockPhotos[area][selected.indexOf(item) % 4]} alt={`Real stock photograph illustrating ${item.name}; not a Dentara patient`} loading="lazy" /></div>
             <Eyebrow>{item.category}</Eyebrow>
             <h2><Link to={`${areaUrl(area)}/${item.slug}`}>{item.name}</Link></h2>
             <p>{item.intro}</p>

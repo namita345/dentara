@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, HandHeart, MapPin, MessagesSquare, Stethoscope } from 'lucide-react'
 import { doctor, directions } from './clinic'
@@ -15,8 +15,15 @@ const slides = [
 function Carousel() {
   const [slide, setSlide] = useState(0)
   const swipe = useRef<{ x: number; y: number } | null>(null)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (paused || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return
+    const timer = window.setInterval(() => setSlide(current => (current + 1) % slides.length), 6200)
+    return () => window.clearInterval(timer)
+  }, [paused])
   const move = (distance: number) => setSlide(value => (value + distance + slides.length) % slides.length)
   return <section className="hero" role="region" aria-roledescription="carousel" aria-label="Discover Dentara Studio"
+    onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false) }}
     onKeyDown={e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1) }
     }}

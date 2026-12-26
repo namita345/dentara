@@ -23,7 +23,7 @@ export function Meta({ title, description }: { title: string; description: strin
 
 export function LogoSlot() {
   return <Link className="logo-slot branded-logo" to="/" aria-label="Dentara Studio — Home">
-    <img src="/images/dentara-logo-reference.webp" alt="Dentara Studio" width="370" height="113" />
+    <img src="/images/dentara-original-logo.webp" alt="Dentara Studio" width="370" height="113" />
   </Link>
 }
 
