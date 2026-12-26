@@ -153,18 +153,18 @@ svg { flex-shrink: 0; }
 .footer-base > div { display: flex; gap: 20px; }
 .back-top { margin-left: auto; font-weight: 550; color: var(--forest); }
 
-@media (min-width:1160px) and (max-width:1365px) {
+@media (min-width:1320px) and (max-width:1365px) {
   :root { --page-width: max(88%, min(93%, 1140px)); }
   .nav-inner { gap: 15px; }
   .primary-navigation > ul { gap: clamp(16px, 6vw - 58px, 24px); font-size: 14px; }
   .button.header-book { padding-inline: 17px; }
   .nav-inner .logo-slot { padding-inline: 11px; }
 }
-@media (min-width:1160px) and (max-width:1219px) {
+@media (min-width:1320px) and (max-width:1219px) {
   .primary-navigation > ul { font-size: 13.5px; }
   .desktop-book svg { display: none; }
 }
-@media (max-width:1159px) {
+@media (max-width:1319px) {
   :root { --page-width: 90%; --nav-height: 78px; }
   .desktop-book { display: none; }
   .mobile-actions, .mobile-contact, .mobile-contact a { display: flex; align-items: center; }
@@ -311,3 +311,130 @@ h1,h2,h3 {letter-spacing:-.035em}
   .site-header .nav-inner { min-height:78px; }
 }
 .branded-logo img { object-fit:contain; }
+
+/* Dentara 2026 refinement — compact, aligned, real-photography led. */
+:root { --page-width:min(calc(100% - 80px),1200px); --nav-height:76px; --space:clamp(48px,5vw,74px); --radius:14px; }
+body { font-size:15px; line-height:1.6; }
+.section { padding-block:clamp(46px,5vw,76px); }
+.section-heading h2,.ref-two-grid h2,.ref-doctor-profile h2 {font-size:clamp(30px,3.1vw,44px);line-height:1.13;}
+.site-header {position:sticky;top:0;z-index:80;background:#fff;box-shadow:0 1px 0 #123f3417}
+.site-header .nav-inner {height:76px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,1.5vw,24px);flex-wrap:nowrap;}
+.site-header .branded-logo {flex:0 0 auto;display:flex;align-items:center;max-width:215px;width:clamp(150px,16vw,215px)!important;min-width:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;}
+.site-header .branded-logo img {width:100%;height:auto;display:block;object-fit:contain}
+.site-header .primary-navigation {min-width:0;flex:1 1 auto;}
+.site-header .primary-navigation>ul {justify-content:center;gap:clamp(10px,1.1vw,19px);font-size:13px;}
+.site-header .primary-navigation li {min-width:0;}
+.site-header .header-book {flex:0 0 auto;white-space:nowrap;padding:10px 16px;font-size:13px;min-height:43px;gap:7px;}
+.site-header .nav-pair>a {white-space:nowrap;}
+.site-header .dropdown {z-index:90;}
+/* The hero is a photograph-first slider, not a giant text poster. */
+.hero {background:#f5f1e9;}
+.hero .slide {min-height:clamp(490px,44vw,610px);position:relative;overflow:hidden;}
+.hero .slide>.wrap {position:relative;z-index:2;min-height:inherit;display:flex;align-items:center;}
+.hero .reference-hero-image {position:absolute;inset:0;background-position:center;background-size:cover;transform:scale(1.06);transition:transform 8s ease,opacity .65s ease;}
+.hero .slide.current .reference-hero-image {transform:scale(1);}
+.hero .hero-image-0 {background-image:url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=2000&q=85');background-position:center 48%;}
+.hero .hero-image-1 {background-image:url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=2000&q=85');background-position:center 47%;}
+.hero .hero-image-2 {background-image:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2000&q=85');background-position:center;}
+.hero .hero-veil {position:absolute;inset:0;background:linear-gradient(90deg,#f9f6ef 0%,#f9f6eff7 27%,#f9f6efc9 44%,#f9f6ef28 73%,transparent 100%);z-index:1;}
+.hero .hero-copy {padding:38px 0 65px;width:min(50%,565px);animation:none;}
+.hero .hero-kicker {display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--forest);}
+.hero .hero-kicker span {width:26px;height:1px;background:var(--gold);}
+.hero .hero-copy .slide-title {font-size:clamp(48px,5.2vw,75px);font-weight:440;line-height:1.02;white-space:normal;letter-spacing:-.03em;margin:25px 0 0;}
+.hero .hero-copy .slide-title em {font-weight:440;color:var(--gold);display:block;}
+.hero .hero-copy p {font-size:clamp(15px,1.25vw,18px);line-height:1.65;max-width:420px;margin-top:18px;color:#45574e;}
+.hero .hero-actions {display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:27px;}
+.hero .hero-controls {position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;}
+.hero .hero-controls button {pointer-events:auto;}
+.hero .slide.current .hero-copy>* {animation:dentaraRise .7s ease both;}
+.hero .slide.current .hero-copy>*:nth-child(2){animation-delay:.1s}
+.hero .slide.current .hero-copy>*:nth-child(3){animation-delay:.2s}
+.hero .slide.current .hero-copy>*:nth-child(4){animation-delay:.3s}
+@keyframes dentaraRise {from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.care-intro {border-bottom:1px solid #eae6dc;}
+.care-items {min-height:112px;align-items:center;}
+.care-item {padding-block:22px;}
+.care-item h2 {font-size:15px;}
+.care-item p {font-size:12px;}
+.care-icon svg {width:26px;height:26px;}
+.care-cards {gap:22px;}
+.care-card {border-radius:15px;overflow:hidden;}
+.care-card .photo-slot {height:245px;}
+.dentox-experience {background:#f8f7f3;}
+.experience-layout {display:grid;grid-template-columns: .92fr 1fr;gap:clamp(36px,6vw,90px);align-items:center;}
+.experience-media {height:440px;position:relative;border-radius:18px;overflow:hidden;}
+.experience-media img {height:100%;width:100%;object-fit:cover;}
+.experience-stamp {position:absolute;bottom:18px;right:18px;background:var(--forest);color:#fff;font-size:13px;letter-spacing:.14em;line-height:1.45;padding:16px 21px;border-radius:10px;}
+.experience-copy h2,.faq-layout h2 {font-size:clamp(34px,3.7vw,54px);line-height:1.1;margin:16px 0;}
+.experience-copy h2 em,.faq-layout h2 em {color:var(--gold);font-weight:400;}
+.experience-copy>p,.faq-layout>div>p {max-width:480px;}
+.promise-list {margin:24px 0 24px;border-top:1px solid var(--line);}
+.promise-item {display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);}
+.promise-item>span {color:var(--gold);font-weight:700;font-size:14px;}
+.promise-item h3 {font-family:inherit;font-size:16px;font-weight:700;margin-bottom:2px;}
+.promise-item p {font-size:13px;line-height:1.55;}
+.dentox-faq {background:#fff;}
+.faq-layout {display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:start;}
+.faq-layout .button {margin-top:22px;}
+.faq-questions {border-top:1px solid var(--line);}
+.faq-item {border-bottom:1px solid var(--line);}
+.faq-item button {width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:19px 0;gap:16px;font-weight:650;color:var(--forest);font-size:15px;}
+.faq-item button>span:last-child {font-size:24px;color:var(--gold);font-weight:400;}
+.faq-item p {padding:0 24px 18px 0;font-size:14px;max-width:590px;}
+/* Interior pages */
+.ref-page-intro .ref-page-grid {min-height:360px;gap:32px;}
+.ref-page-grid>img {height:330px;object-fit:cover;}
+.ref-page-copy h1 {font-size:clamp(39px,4.3vw,59px);line-height:1.08;}
+.ref-page-copy>p {font-size:15px;line-height:1.6;}
+.ref-soft-panel {min-height:0;padding:22px;}
+.ref-photo-row>img {height:195px;}
+.ref-doctor-profile {gap:32px;}
+.ref-photo-placeholder {min-height:320px;}
+.ref-team-placeholder {min-height:170px;}
+.ref-later-title {margin-top:38px;}
+.ref-trust-row {margin-bottom:34px;padding-bottom:24px;}
+.ref-location {padding:26px;}
+.treatment-card {box-shadow:0 7px 28px #183b2a0b;}
+.ref-treatment-thumb {height:155px;}
+/* Keep header CTA within the viewport at laptop widths. */
+@media(max-width:1319px){
+ .site-header .nav-inner {height:72px;min-height:72px;}
+ .site-header .branded-logo {width:190px!important;}
+ .site-header .mobile-actions {display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0;}
+ .site-header .primary-navigation {flex:none;}
+}
+@media(max-width:900px){
+ :root {--page-width:min(calc(100% - 40px),1200px);}
+ .hero .slide {min-height:520px;}
+ .hero .hero-copy {width:min(70%,540px);}
+ .hero .hero-veil {background:linear-gradient(90deg,#f9f6effa 0%,#f9f6efd9 52%,#f9f6ef50 100%);}
+ .experience-layout,.faq-layout {grid-template-columns:1fr;gap:30px;}
+ .experience-media {height:330px;}
+ .site-header .branded-logo {width:175px!important;}
+}
+@media(max-width:600px){
+ :root {--page-width:calc(100% - 32px);}
+ .hero .slide {min-height:555px;}
+ .hero .hero-copy {width:100%;padding:55px 0 95px;}
+ .hero .hero-copy .slide-title {font-size:clamp(43px,10.5vw,62px);}
+ .hero .hero-copy p {max-width:330px;font-size:15px;}
+ .hero .hero-veil {background:linear-gradient(90deg,#f9f6eff6,#f9f6efc9),linear-gradient(0deg,#f9f6efb5,transparent);}
+ .hero .hero-kicker {font-size:9px;letter-spacing:.1em;}
+ .hero .hero-controls {bottom:12px;}
+ .hero .hero-actions {gap:12px;}
+ .site-header .branded-logo {width:145px!important;}
+ .site-header .header-book {padding:9px 10px;font-size:11px;min-height:38px;}
+ .site-header .header-book svg {display:none;}
+ .site-header .mobile-actions {gap:7px;}
+ .care-cards {grid-template-columns:1fr;}
+ .experience-media {height:260px;}
+ .ref-page-grid>img {height:220px;}
+ .ref-photo-row>img {height:180px;}
+}
+@media(max-width:380px){
+ .site-header .branded-logo {width:125px!important;}
+ .site-header .header-book {font-size:10px;padding:8px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .reference-hero-image,.hero .slide.current .hero-copy>* {animation:none!important;transition:none!important;}
+}

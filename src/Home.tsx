@@ -7,9 +7,9 @@ import { Gallery, Reviews, Visit } from './sections'
 import { ClinicSchema } from './ClinicSchema'
 
 const slides = [
-  { name: 'Dental care', title: 'Comprehensive', emphasis: 'Dental Care', tone: 'sand', copy: 'General, preventive and advanced dental treatments for a healthy smile.', link: '/dental-treatments', action: 'Explore Treatments' },
-  { name: 'Aesthetic care', title: 'Your Skin,', emphasis: 'Our Priority', tone: 'stone', copy: 'Thoughtful aesthetic care and skin treatments tailored to your goals.', link: '/aesthetic-treatments', action: 'Explore Aesthetic Care' },
-  { name: 'Meet Dentara Studio', title: 'Your Smile', emphasis: 'Matters Here', tone: 'linen', copy: 'Discover Dentara Studio, your dental and aesthetic clinic in Lahore.', link: '/about', action: 'About Our Clinic' },
+  { name: 'Dental care', title: 'Your Smile,', emphasis: 'Our Priority', copy: 'Thoughtful dental care, from routine visits to restorative and cosmetic treatments.', link: '/dental-treatments', action: 'Explore Dental Care' },
+  { name: 'Aesthetic care', title: 'Feel Confident', emphasis: 'In Your Skin', copy: 'Explore personalized skin and facial care in a calm, welcoming setting.', link: '/aesthetic-treatments', action: 'Explore Aesthetic Care' },
+  { name: 'Welcome to Dentara', title: 'Care That', emphasis: 'Feels Personal', copy: 'Get to know Dentara Studio and plan your next visit in Lahore.', link: '/about', action: 'Discover Our Studio' },
 ] as const
 
 function Carousel() {
@@ -40,7 +40,7 @@ function Carousel() {
         const Title = slide === i ? 'h1' : 'h2'
         return <div key={item.name} className={`slide ${slide === i ? 'current' : ''}`} inert={i !== slide} aria-hidden={slide !== i}
           role="group" aria-roledescription="slide" aria-label={`${i + 1} of 3: ${item.name}`}>
-          <div className={`reference-hero-image hero-image-${i}`} aria-hidden="true" />
+          <div className={`reference-hero-image hero-image-${i}`} aria-hidden="true" />\n          <div className="hero-veil" aria-hidden="true" />
           <div className="wrap">
             <div className="hero-copy">
               
@@ -111,13 +111,38 @@ function StudioPreview() {
   </section>
 }
 
+
+const promises = [
+  { number: '01', title: 'A thoughtful approach', description: 'We begin by listening to your concerns and explaining the available care options.' },
+  { number: '02', title: 'Clear next steps', description: 'Understand what to expect before your consultation or treatment.' },
+  { number: '03', title: 'Care for every visit', description: 'From dental checkups to aesthetic consultations, explore care suited to your needs.' },
+]
+function ExperienceSection() {
+  return <section className="section dentox-experience"><div className="wrap experience-layout">
+    <div className="experience-media"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1100&q=85" alt="Dentist carrying out a dental examination" loading="lazy" /><div className="experience-stamp">DENTARA<br/>STUDIO</div></div>
+    <div className="experience-copy"><Eyebrow>THE DENTARA APPROACH</Eyebrow><h2>Comfortable care.<br/><em>Confident smiles.</em></h2><p>Dental and aesthetic care should feel welcoming, straightforward and personal. Learn more about our clinic and the treatments available.</p>
+      <div className="promise-list">{promises.map(item=><div className="promise-item" key={item.number}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></div>)}</div>
+      <TextLink to="/about">Learn about Dentara</TextLink>
+    </div>
+  </div></section>
+}
+const questions = [
+  { q:'How do I book an appointment?', a:'Use the Book Appointment button or contact the clinic directly to request a suitable visit time.' },
+  { q:'Where is Dentara Studio located?', a:'Plot 368, B Block, PCSIR Employees Phase 2, Lahore 54782, Pakistan.' },
+  { q:'Which treatments can I ask about?', a:'Explore our dental and aesthetic treatment pages, then contact the clinic to confirm availability and suitability.' },
+  { q:'Can I ask about treatment costs?', a:'Yes. Contact the clinic for an assessment and current pricing for your treatment needs.' },
+]
+function QuestionsSection() {
+  const [open,setOpen] = useState<number|null>(0)
+  return <section className="section dentox-faq"><div className="wrap faq-layout"><div><Eyebrow>GOOD TO KNOW</Eyebrow><h2>Questions before<br/><em>your visit?</em></h2><p>Here are a few helpful details to get you started.</p><BookLink /></div><div className="faq-questions">{questions.map((item,i)=><div className="faq-item" key={item.q}><button type="button" aria-expanded={open===i} onClick={()=>setOpen(open===i?null:i)}><span>{item.q}</span><span aria-hidden="true">{open===i?'−':'+'}</span></button>{open===i&&<p>{item.a}</p>}</div>)}</div></div></section>
+}
 export function Home() {
   return <>
     <Meta title="Dental & Aesthetic Clinic" description="Explore dental and aesthetic consultations at Dentara Studio, Skin and facial care. Meet Dr. Munazza Yasmeen, contact the clinic or request an appointment." />
     <ClinicSchema />
     <Carousel />
     <CareIntro />
-    <CareAreas />
+    <CareAreas />\n    <ExperienceSection />\n    <QuestionsSection />
     <StudioPreview />
     <Reviews home />
     <Gallery />

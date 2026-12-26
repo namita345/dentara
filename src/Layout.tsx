@@ -52,7 +52,7 @@ export function Header() {
         toggle.current?.focus()
       }
     }
-    const desktop = window.matchMedia('(min-width: 1160px)')
+    const desktop = window.matchMedia('(min-width: 1320px)')
     desktop.addEventListener('change', closeAll)
     document.addEventListener('pointerdown', outside)
     document.addEventListener('focusin', outside)
@@ -92,7 +92,7 @@ export function Header() {
             {navigation.map(({ name, to, area }) => area ? <li className="has-dropdown" data-area={area} key={to}
               onBlur={leaveDropdown}
               onPointerEnter={e => {
-                if (menu || e.pointerType !== 'mouse' || window.innerWidth < 1160) return
+                if (menu || e.pointerType !== 'mouse' || window.innerWidth < 1320) return
                 cancelDelay()
                 if (dropdown === area) return
                 hovered.current = area
